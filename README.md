@@ -136,15 +136,6 @@ Split is **stratified by box count**, image-level (no patient IDs available → 
 - **النتيجة النهائية:** Sensitivity = 100%، Specificity = 99.61%، Box mAP@50 = 97.1%، Balanced Accuracy = 99.81%.
 - ⚠️ مشروع تعليمي/بحثي فقط — **ليس للاستخدام الطبي**.
 
----
-
-## 👥 Team Contribution
-
-| Member | Responsibility |
-|---|---|
-| **Person 1** | Data preparation, audit, 70/15/15 split, Exp 1 training |
-| **Person 2** | Val threshold sweep, Test eval, error analysis, negative mining |
-| **Person 3** | Specificity discovery, Background Image Mining, Exp 2 retraining, final evaluation |
 
 ---
 
@@ -159,3 +150,15 @@ MIT — see [LICENSE](LICENSE).
 - Ultralytics for YOLOv8
 - Kaggle dataset contributors
 - Academic course project
+
+## 🖼️ Visual Demo (Test Set)
+
+### ✅ True Positives (168/168 detected)
+![True Positives](results/demo_TP.png)
+
+### ✅ True Negatives (1793/1800 correctly rejected)
+![True Negatives](results/demo_TN.png)
+
+### ⚠️ False Positives (only 7/1800)
+![False Positives](results/demo_FP.png)
+
