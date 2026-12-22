@@ -40,8 +40,9 @@ Test set composition: **168 positive** (tumor) + **1,800 negative** (healthy), p
 3. **Threshold selection on VAL, not TEST.**
    The confidence threshold (0.10) was chosen **only from the validation set** to avoid data leakage. The test set was evaluated once, after training was complete.
 
-4. **Remaining 7 false positives are low-confidence and domain-shifted.**
-   All 7 had confidence ≤ 0.16. Two were on *extracranial* tissue (jaw/chin) because the healthy dataset contains full-head MRIs while the training dataset is skull-stripped — a preprocessing mismatch, not a model error.
+4. **Remaining 7 false positives (0.24–0.52 confidence) reflect two issues:**
+   - **Extracranial false detections (conf 0.24):** boxes placed on jaw/chin/neck tissue because the healthy Kaggle dataset contains *full-head* MRIs while the tumor dataset is *skull-stripped* — a domain shift / preprocessing mismatch.
+   - **Bright-spot/artifact false detections (conf 0.46–0.52):** high-intensity white matter spots / image artifacts that visually resemble small tumors.
 
 ---
 
